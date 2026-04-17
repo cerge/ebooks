@@ -107,118 +107,119 @@ Visita: `http://localhost:8000`
 
 1. **Sube el proyecto a un repo GitHub**
    ```bash
-   git init
-   git add .
-   git commit -m "Initial commit - Gigitals Ebooks"
-   git branch -M main
-   git remote add origin https://github.com/tu-usuario/ebooks.git
-   git push -u origin main
-   ```
+      git init
+         git add .
+            git commit -m "Initial commit - Gigitals Ebooks"
+               git branch -M main
+                  git remote add origin https://github.com/tu-usuario/ebooks.git
+                     git push -u origin main
+                        ```
 
-2. **Crea un proyecto en [Railway](https://railway.app)**
-   - Click en **"New Project"**
-   - Selecciona **"Deploy from GitHub repo"**
-   - Conecta tu repositorio
+                        2. **Crea un proyecto en [Railway](https://railway.app)**
+                           - Click en **"New Project"**
+                              - Selecciona **"Deploy from GitHub repo"**
+                                 - Conecta tu repositorio
 
-3. **Agrega una base de datos MySQL**
-   - En el dashboard del proyecto, click **"+ New"** → **"Database"** → **"MySQL"**
-   - Railway automáticamente inyecta las variables `MYSQL_*`
+                                 3. **Agrega una base de datos MySQL**
+                                    - En el dashboard del proyecto, click **"+ New"** → **"Database"** → **"MySQL"**
+                                       - Railway automáticamente inyecta las variables `MYSQL_*`
 
-4. **Configura las variables de entorno**
-   En la pestaña **Variables** de tu servicio, agrega:
+                                       4. **Configura las variables de entorno**
+                                          En la pestaña **Variables** de tu servicio, agrega:
 
-   ```env
-   APP_NAME=Gigitals Ebooks
-   APP_ENV=production
-   APP_KEY=base64:GENERAR_CON_php_artisan_key:generate
-   APP_DEBUG=false
-   APP_URL=https://tu-app.up.railway.app
+                                             ```env
+                                                APP_NAME=Gigitals Ebooks
+                                                   APP_ENV=production
+                                                      APP_KEY=base64:GENERAR_CON_php_artisan_key:generate
+                                                         APP_DEBUG=false
+                                                            APP_URL=https://tu-app.up.railway.app
 
-   DB_CONNECTION=mysql
-   DB_HOST=${{MySQL.MYSQLHOST}}
-   DB_PORT=${{MySQL.MYSQLPORT}}
-   DB_DATABASE=${{MySQL.MYSQLDATABASE}}
-   DB_USERNAME=${{MySQL.MYSQLUSER}}
-   DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
-   ```
+                                                               DB_CONNECTION=mysql
+                                                                  DB_HOST=${{MySQL.MYSQLHOST}}
+                                                                     DB_PORT=${{MySQL.MYSQLPORT}}
+                                                                        DB_DATABASE=${{MySQL.MYSQLDATABASE}}
+                                                                           DB_USERNAME=${{MySQL.MYSQLUSER}}
+                                                                              DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+                                                                                 ```
 
-   > **Tip:** Para generar APP_KEY localmente ejecuta:
-   > ```bash
-   > php artisan key:generate --show
-   > ```
-   > Y copia el valor generado.
+                                                                                    > **Tip:** Para generar APP_KEY localmente ejecuta:
+                                                                                       > ```bash
+                                                                                          > php artisan key:generate --show
+                                                                                             > ```
+                                                                                                > Y copia el valor generado.
 
-5. **Genera el dominio**
-   - En **Settings** → **Networking** → **Generate Domain**
-   - Actualiza `APP_URL` con el dominio generado
+                                                                                                5. **Genera el dominio**
+                                                                                                   - En **Settings** → **Networking** → **Generate Domain**
+                                                                                                      - Actualiza `APP_URL` con el dominio generado
 
-6. **¡Listo!** Railway detecta `nixpacks.toml` y:
-   - Instala PHP 8.2 con extensiones
-   - Ejecuta `composer install`
-   - Compila assets con `npm run build`
-   - Cachea config/rutas/vistas
-   - Ejecuta migraciones al arrancar
+                                                                                                      6. **¡Listo!** Railway detecta `nixpacks.toml` y:
+                                                                                                         - Instala PHP 8.2 con extensiones
+                                                                                                            - Ejecuta `composer install`
+                                                                                                               - Compila assets con `npm run build`
+                                                                                                                  - Cachea config/rutas/vistas
+                                                                                                                     - Ejecuta migraciones al arrancar
 
----
+                                                                                                                     ---
 
-### Opción 2: Deploy con Railway CLI
+                                                                                                                     ### Opción 2: Deploy con Railway CLI
 
-```bash
-# Instalar Railway CLI
-npm install -g @railway/cli
+                                                                                                                     ```bash
+                                                                                                                     # Instalar Railway CLI
+                                                                                                                     npm install -g @railway/cli
 
-# Login
-railway login
+                                                                                                                     # Login
+                                                                                                                     railway login
 
-# Inicializar proyecto
-railway init
+                                                                                                                     # Inicializar proyecto
+                                                                                                                     railway init
 
-# Agregar MySQL
-railway add --plugin mysql
+                                                                                                                     # Agregar MySQL
+                                                                                                                     railway add --plugin mysql
 
-# Deploy
-railway up
-```
+                                                                                                                     # Deploy
+                                                                                                                     railway up
+                                                                                                                     ```
 
----
+                                                                                                                     ---
 
-## 🛡️ Rutas del Sistema
+                                                                                                                     ## 🛡️ Rutas del Sistema
 
-| Ruta | Método | Middleware | Descripción |
-|---|---|---|---|
-| `/` | GET | — | Página de bienvenida |
-| `/register` | GET/POST | guest | Registro |
-| `/login` | GET/POST | guest | Login |
-| `/dashboard` | GET | auth | Panel del usuario |
-| `/mi-ebook` | GET | auth | Info del ebook + botón descarga |
-| `/mi-ebook/download` | GET | auth | Genera y sirve el PDF |
-| `/profile` | GET/PATCH/DELETE | auth | Perfil del usuario |
-| `/logout` | POST | auth | Cerrar sesión |
+                                                                                                                     | Ruta | Método | Middleware | Descripción |
+                                                                                                                     |---|---|---|---|
+                                                                                                                     | `/` | GET | — | Página de bienvenida |
+                                                                                                                     | `/register` | GET/POST | guest | Registro |
+                                                                                                                     | `/login` | GET/POST | guest | Login |
+                                                                                                                     | `/dashboard` | GET | auth | Panel del usuario |
+                                                                                                                     | `/mi-ebook` | GET | auth | Info del ebook + botón descarga |
+                                                                                                                     | `/mi-ebook/download` | GET | auth | Genera y sirve el PDF |
+                                                                                                                     | `/profile` | GET/PATCH/DELETE | auth | Perfil del usuario |
+                                                                                                                     | `/logout` | POST | auth | Cerrar sesión |
 
----
+                                                                                                                     ---
 
-## 📝 Notas Técnicas
+                                                                                                                     ## 📝 Notas Técnicas
 
-- **El PDF nunca se guarda en disco.** Se genera al momento con `$pdf->stream()` y se envía directo al navegador.
-- **Cada PDF es único** — contiene el email del usuario como watermark, en el pie de página, en la portada y en la sección legal.
-- **La marca de agua** es un div CSS con `position: fixed` y rotación, que DOMPDF repite en todas las páginas.
-- **El proyecto usa Vite** para compilar assets (Tailwind CSS + Alpine.js via Breeze).
+                                                                                                                     - **El PDF nunca se guarda en disco.** Se genera al momento con `$pdf->stream()` y se envía directo al navegador.
+                                                                                                                     - **Cada PDF es único** — contiene el email del usuario como watermark, en el pie de página, en la portada y en la sección legal.
+                                                                                                                     - **La marca de agua** es un div CSS con `position: fixed` y rotación, que DOMPDF repite en todas las páginas.
+                                                                                                                     - **El proyecto usa Vite** para compilar assets (Tailwind CSS + Alpine.js via Breeze).
 
----
+                                                                                                                     ---
 
-## 📦 Para descargar como ZIP
+                                                                                                                     ## 📦 Para descargar como ZIP
 
-```bash
-# Desde la raíz del proyecto (excluir vendor y node_modules)
-# En Windows PowerShell:
-Compress-Archive -Path * -DestinationPath ../gigitals-ebooks.zip -Force
+                                                                                                                     ```bash
+                                                                                                                     # Desde la raíz del proyecto (excluir vendor y node_modules)
+                                                                                                                     # En Windows PowerShell:
+                                                                                                                     Compress-Archive -Path * -DestinationPath ../gigitals-ebooks.zip -Force
 
-# En Linux/Mac:
-zip -r ../gigitals-ebooks.zip . -x "vendor/*" "node_modules/*" ".git/*"
-```
+                                                                                                                     # En Linux/Mac:
+                                                                                                                     zip -r ../gigitals-ebooks.zip . -x "vendor/*" "node_modules/*" ".git/*"
+                                                                                                                     ```
 
----
+                                                                                                                     ---
 
-## 📄 Licencia
+                                                                                                                     ## 📄 Licencia
 
-Proyecto privado — © 2026 Gigitals. Todos los derechos reservados.
+                                                                                                                     Proyecto privado — © 2026 Gigitals. Todos los derechos reservados.
+                                                                                                                     
